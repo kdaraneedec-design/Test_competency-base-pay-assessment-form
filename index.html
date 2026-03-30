@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competency-Based Payment Evaluation Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a3a6b;
+    --primary-light: #2c5282;
+    --accent: #3182ce;
+    --accent-soft: #ebf4ff;
+    --success: #276749;
+    --success-bg: #f0fff4;
+    --warning: #744210;
+    --warning-bg: #fffbeb;
+    --danger: #9b2c2c;
+    --danger-bg: #fff5f5;
+    --text: #1a202c;
+    --text-muted: #718096;
+    --border: #e2e8f0;
+    --surface: #f7fafc;
+    --white: #ffffff;
+    --gold: #d4a017;
+    --section-1: #1a3a6b;
+    --section-2: #2c5282;
+    --section-3: #2d6a4f;
+    --section-4: #7b341e;
+    --section-5: #44337a;
+    --section-6: #234e52;
+    --section-7: #742a2a;
+    --section-8: #1a365d;
+    --section-9: #2d3748;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
+    background: linear-gradient(135deg, #0f2744 0%, #1a3a6b 50%, #0d1b2a 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--text);
+  }
+
+  .page-header {
+    text-align: center;
+    padding: 40px 20px 30px;
+    color: white;
+  }
+  .page-header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #bee3f8;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .page-header h1 {
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: 700;
+    color: white;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .page-header p {
+    color: rgba(255,255,255,0.65);
+    font-size: 14px;
+  }
+
+  .form-container {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .section-card {
+    background: var(--white);
+    border-radius: 16px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px;
+    color: white;
+    cursor: pointer;
+    user-select: none;
+  }
+  .section-header:hover { filter: brightness(1.1); }
+
+  .section-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .section-toggle {
+    font-size: 18px;
+    transition: transform 0.3s;
+  }
+  .section-toggle.open { transform: rotate(180deg); }
+
+  .section-body {
+    padding: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .form-group.full { grid-column: 1/-1; }
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  input[type="text"], input[type="number"], textarea, select {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--surface);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(49,130,206,0.15);
+    background: white;
+  }
+
+  textarea { min-height: 80px; resize: vertical; line-height: 1.6; }
+
+  .tier-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .tier-option {
+    display: none;
+  }
+  .tier-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px; height: 40px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-muted);
+    background: var(--surface);
+  }
+  .tier-option:checked + .tier-label {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 2px 8px rgba(49,130,206,0.3);
+  }
+
+  .competency-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    font-size: 13.5px;
+  }
+  .competency-table th {
+    background: #f0f4f8;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--border);
+  }
+  .competency-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .competency-table tr:last-child td { border-bottom: none; }
+  .competency-table tr:hover td { background: #f8faff; }
+
+  .competency-name {
+    font-weight: 600;
+    color: var(--text);
+    display: block;
+  }
+  .competency-weight {
+    display: inline-block;
+    margin-top: 3px;
+    font-size: 11px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  .score-input {
+    width: 60px !important;
+    text-align: center;
+    padding: 8px 6px !important;
+  }
+  .calculated-score {
+    width: 60px;
+    background: linear-gradient(135deg, #ebf4ff, #dbeafe);
+    border: 1.5px solid #93c5fd;
+    border-radius: 8px;
+    padding: 8px 6px;
+    text-align: center;
+    font-weight: 700;
+    color: #1d4ed8;
+    font-size: 14px;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .total-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--accent-soft);
+    border: 2px solid #93c5fd;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 16px;
+  }
+  .total-label { font-weight: 600; color: var(--primary); font-size: 14px; }
+  .total-value { font-size: 22px; font-weight: 700; color: var(--accent); }
+
+  .pa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .pa-table-wrapper {
+    background: var(--surface);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .pa-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .pa-table th {
+    background: #f0f4f8;
+    padding: 10px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .pa-table td {
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+  }
+  .pa-table tr.active-tier td {
+    background: #ebf8ff;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .evidence-checks {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .evidence-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .evidence-item input[type="checkbox"] {
+    width: 18px; height: 18px;
+    cursor: pointer;
+    accent-color: var(--accent);
+  }
+
+  .contribution-type-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .contrib-option { display: none; }
+  .contrib-label {
+    padding: 7px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+  .contrib-option:checked + .contrib-label {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: white;
+  }
+
+  .score-summary {
+    background: linear-gradient(135deg, #1a3a6b, #2c5282);
+    color: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .score-summary-title {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .score-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .score-bar-item { display: flex; flex-direction: column; gap: 5px; }
+  .score-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+  }
+  .score-bar-track {
+    height: 8px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+  }
+  .bar-competency { background: #63b3ed; }
+  .bar-performance { background: #68d391; }
+  .bar-contribution { background: #f6ad55; }
+
+  .total-score-display {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .total-score-label { font-size: 13px; color: rgba(255,255,255,0.75); font-weight: 600; }
+  .total-score-number { font-size: 32px; font-weight: 800; color: white; }
+  .total-score-max { font-size: 14px; color: rgba(255,255,255,0.5); }
+  .result-badge {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .recommendation-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+  }
+  .recommendation-table th {
+    background: #f0f4f8;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+  }
+  .recommendation-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .recommendation-table tr.active-rec td {
+    background: #ebf8ff;
+    font-weight: 700;
+  }
+  .rec-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .rec-not { background: #fed7d7; color: #9b2c2c; }
+  .rec-borderline { background: #feebc8; color: #744210; }
+  .rec-qualified { background: #bee3f8; color: #2c5282; }
+  .rec-strong { background: #c6f6d5; color: #276749; }
+  .rec-top { background: #faf089; color: #744210; }
+
+  .committee-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .committee-table th {
+    background: #f0f4f8;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+  }
+  .committee-table td {
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .add-committee-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+    background: none;
+    font-family: inherit;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+  .add-committee-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .decision-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .decision-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .decision-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .decision-item input[type="radio"] {
+    width: 18px; height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .decision-item.selected-approve { border-color: var(--success); background: var(--success-bg); }
+  .decision-item.selected-reject { border-color: var(--danger); background: var(--danger-bg); }
+  .decision-item.selected-defer { border-color: var(--gold); background: var(--warning-bg); }
+
+  .decision-text { font-size: 14px; font-weight: 600; }
+
+  .action-bar {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    padding: 24px 0 10px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    border: none;
+  }
+  .btn-outline {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.2); }
+  .btn-primary {
+    background: white;
+    color: var(--primary);
+  }
+  .btn-primary:hover {
+    background: #e2e8f0;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .info-tip {
+    display: flex;
+    gap: 8px;
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: #2c5282;
+    line-height: 1.6;
+  }
+
+  .section-s1 .section-header { background: linear-gradient(135deg, #1a3a6b, #2c5282); }
+  .section-s2 .section-header { background: linear-gradient(135deg, #2c5282, #2b6cb0); }
+  .section-s3 .section-header { background: linear-gradient(135deg, #276749, #2f855a); }
+  .section-s4 .section-header { background: linear-gradient(135deg, #7b341e, #c05621); }
+  .section-s5 .section-header { background: linear-gradient(135deg, #44337a, #6b46c1); }
+  .section-s6 .section-header { background: linear-gradient(135deg, #234e52, #285e61); }
+  .section-s7 .section-header { background: linear-gradient(135deg, #742a2a, #9b2c2c); }
+  .section-s8 .section-header { background: linear-gradient(135deg, #1a365d, #2a4365); }
+  .section-s9 .section-header { background: linear-gradient(135deg, #2d3748, #4a5568); }
+
+  .hidden { display: none; }
+
+  .print-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    margin-top: 12px;
+  }
+  .print-btn:hover { background: rgba(255,255,255,0.25); }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .section-card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+    .section-header { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .action-bar, .print-btn, .page-header .badge { display: none; }
+    .section-body { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="form-container">
+  <div class="page-header">
+    <div class="badge">HR Evaluation System</div>
+    <h1>Competency-Based Payment Evaluation Form</h1>
+    <p>กรอกข้อมูลการประเมินสมรรถนะเพื่อพิจารณาการปรับค่าตอบแทน</p>
+    <button class="print-btn" onclick="window.print()">🖨 พิมพ์ฟอร์ม</button>
+  </div>
+
+  <!-- Section 1 -->
+  <div class="section-card section-s1">
+    <div class="section-header" onclick="toggleSection('s1')">
+      <div class="section-num">1</div>
+      <div class="section-title">ข้อมูลผู้ถูกประเมิน</div>
+      <div class="section-toggle open" id="toggle-s1">▼</div>
+    </div>
+    <div class="section-body" id="body-s1">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="full_name">ชื่อ–นามสกุล</label>
+          <input type="text" id="full_name" placeholder="กรอกชื่อ–นามสกุล">
+        </div>
+        <div class="form-group">
+          <label for="position">ตำแหน่ง</label>
+          <input type="text" id="position" placeholder="ระบุตำแหน่งงาน">
+        </div>
+        <div class="form-group">
+          <label for="department">หน่วยงาน</label>
+          <input type="text" id="department" placeholder="ระบุหน่วยงาน/แผนก">
+        </div>
+        <div class="form-group">
+          <label for="years">อายุงาน (ปี)</label>
+          <input type="number" id="years" placeholder="0" min="0" step="0.5">
+        </div>
+        <div class="form-group full">
+          <label>Tier ที่เสนอ</label>
+          <div class="tier-group">
+            <input type="radio" name="tier" id="t1" class="tier-option" value="Tier 1">
+            <label for="t1" class="tier-label">Tier 1</label>
+            <input type="radio" name="tier" id="t2" class="tier-option" value="Tier 2">
+            <label for="t2" class="tier-label">Tier 2</label>
+            <input type="radio" name="tier" id="t3" class="tier-option" value="Tier 3">
+            <label for="t3" class="tier-label">Tier 3</label>
+            <input type="radio" name="tier" id="t4" class="tier-option" value="Tier 4">
+            <label for="t4" class="tier-label">Tier 4</label>
+            <input type="radio" name="tier" id="t5" class="tier-option" value="Tier 5">
+            <label for="t5" class="tier-label">Tier 5</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="section-card section-s2">
+    <div class="section-header" onclick="toggleSection('s2')">
+      <div class="section-num">2</div>
+      <div class="section-title">Competency Assessment <span style="opacity:0.7; font-weight:400; font-size:13px;">(40 คะแนน)</span></div>
+      <div class="section-toggle open" id="toggle-s2">▼</div>
+    </div>
+    <div class="section-body" id="body-s2">
+      <div class="info-tip">💡 สูตรคำนวณ: Score = (Level ÷ 5) × Weight</div>
+      <div style="overflow-x:auto;">
+        <table class="competency-table">
+          <thead>
+            <tr>
+              <th style="width:30%">Competency</th>
+              <th style="width:10%; text-align:center">Weight</th>
+              <th style="width:13%; text-align:center">Level (1–5)</th>
+              <th style="width:12%; text-align:center">Score</th>
+              <th>Evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="competency-name">Clinical / Functional Skill</span>
+                <span class="competency-weight">Weight: 15</span>
+              </td>
+              <td style="text-align:center; font-weight:700; color:#2c5282">15</td>
+              <td style="text-align:center">
+                <input type="number" class="score-input" id="c1_level" placeholder="1-5" min="1" max="5" onchange="calcComp()">
+              </td>
+              <td style="text-align:center">
+                <div class="calculated-score" id="c1_score">–</div>
+              </td>
+              <td><input type="text" id="c1_evidence" placeholder="ระบุหลักฐาน..."></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="competency-name">Critical Thinking</span>
+                <span class="competency-weight">Weight: 10</span>
+              </td>
+              <td style="text-align:center; font-weight:700; color:#2c5282">10</td>
+              <td style="text-align:center">
+                <input type="number" class="score-input" id="c2_level" placeholder="1-5" min="1" max="5" onchange="calcComp()">
+              </td>
+              <td style="text-align:center">
+                <div class="calculated-score" id="c2_score">–</div>
+              </td>
+              <td><input type="text" id="c2_evidence" placeholder="ระบุหลักฐาน..."></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="competency-name">Communication &amp; Teamwork</span>
+                <span class="competency-weight">Weight: 5</span>
+              </td>
+              <td style="text-align:center; font-weight:700; color:#2c5282">5</td>
+              <td style="text-align:center">
+                <input type="number" class="score-input" id="c3_level" placeholder="1-5" min="1" max="5" onchange="calcComp()">
+              </td>
+              <td style="text-align:center">
+                <div class="calculated-score" id="c3_score">–</div>
+              </td>
+              <td><input type="text" id="c3_evidence" placeholder="ระบุหลักฐาน..."></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="competency-name">Quality &amp; Safety</span>
+                <span class="competency-weight">Weight: 5</span>
+              </td>
+              <td style="text-align:center; font-weight:700; color:#2c5282">5</td>
+              <td style="text-align:center">
+                <input type="number" class="score-input" id="c4_level" placeholder="1-5" min="1" max="5" onchange="calcComp()">
+              </td>
+              <td style="text-align:center">
+                <div class="calculated-score" id="c4_score">–</div>
+              </td>
+              <td><input type="text" id="c4_evidence" placeholder="ระบุหลักฐาน..."></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="competency-name">Learning &amp; Development</span>
+                <span class="competency-weight">Weight: 5</span>
+              </td>
+              <td style="text-align:center; font-weight:700; color:#2c5282">5</td>
+              <td style="text-align:center">
+                <input type="number" class="score-input" id="c5_level" placeholder="1-5" min="1" max="5" onchange="calcComp()">
+              </td>
+              <td style="text-align:center">
+                <div class="calculated-score" id="c5_score">–</div>
+              </td>
+              <td><input type="text" id="c5_evidence" placeholder="ระบุหลักฐาน..."></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="total-box">
+        <span class="total-label">รวมคะแนน Competency</span>
+        <span class="total-value" id="comp_total">0 / 40</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="section-card section-s3">
+    <div class="section-header" onclick="toggleSection('s3')">
+      <div class="section-num">3</div>
+      <div class="section-title">Performance <span style="opacity:0.7; font-weight:400; font-size:13px;">(30 คะแนน)</span></div>
+      <div class="section-toggle open" id="toggle-s3">▼</div>
+    </div>
+    <div class="section-body" id="body-s3">
+      <div class="pa-grid">
+        <div class="form-group">
+          <label for="pa_score">PA Score (%)</label>
+          <input type="number" id="pa_score" placeholder="0–100" min="0" max="100" onchange="calcPerf()">
+        </div>
+        <div class="form-group">
+          <label>Performance Score ที่ได้</label>
+          <div class="calculated-score" id="perf_score" style="width:100%; font-size:18px; height:44px;">–</div>
+        </div>
+      </div>
+      <div class="pa-table-wrapper">
+        <table class="pa-table">
+          <thead><tr><th>เกณฑ์ PA Score</th><th>คะแนนที่ได้</th></tr></thead>
+          <tbody>
+            <tr id="pt1"><td>&lt; 70</td><td>0</td></tr>
+            <tr id="pt2"><td>70 – 79</td><td>15</td></tr>
+            <tr id="pt3"><td>80 – 84</td><td>22</td></tr>
+            <tr id="pt4"><td>≥ 85</td><td>30</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="form-group">
+        <label>หลักฐาน Performance</label>
+        <div class="evidence-checks">
+          <label class="evidence-item"><input type="checkbox" id="ev_pa"> PA Form</label>
+          <label class="evidence-item"><input type="checkbox" id="ev_calib"> Calibration Result</label>
+          <label class="evidence-item" style="flex-direction:column; align-items:flex-start; gap:6px;">
+            <span style="display:flex; align-items:center; gap:10px;"><input type="checkbox" id="ev_other"> อื่น ๆ</span>
+            <input type="text" id="ev_other_text" placeholder="ระบุหลักฐานอื่น..." style="margin-left:28px; width:calc(100% - 28px);">
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4 -->
+  <div class="section-card section-s4">
+    <div class="section-header" onclick="toggleSection('s4')">
+      <div class="section-num">4</div>
+      <div class="section-title">Contribution / Impact <span style="opacity:0.7; font-weight:400; font-size:13px;">(30 คะแนน)</span></div>
+      <div class="section-toggle open" id="toggle-s4">▼</div>
+    </div>
+    <div class="section-body" id="body-s4">
+      <div style="font-size:13px; font-weight:700; color:#7b341e; margin-bottom:12px; text-transform:uppercase; letter-spacing:0.5px;">4.1 ผลงานหลัก (Project / Output)</div>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label for="project_name">ชื่อผลงาน</label>
+          <input type="text" id="project_name" placeholder="ระบุชื่อผลงาน/โครงการ">
+        </div>
+        <div class="form-group full">
+          <label>ประเภทผลงาน</label>
+          <div class="contribution-type-group">
+            <input type="radio" name="proj_type" id="pt_qi" class="contrib-option" value="QI">
+            <label for="pt_qi" class="contrib-label">QI</label>
+            <input type="radio" name="proj_type" id="pt_research" class="contrib-option" value="วิจัย">
+            <label for="pt_research" class="contrib-label">วิจัย</label>
+            <input type="radio" name="proj_type" id="pt_inno" class="contrib-option" value="นวัตกรรม">
+            <label for="pt_inno" class="contrib-label">นวัตกรรม</label>
+            <input type="radio" name="proj_type" id="pt_other" class="contrib-option" value="อื่น ๆ">
+            <label for="pt_other" class="contrib-label">อื่น ๆ</label>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:13px; font-weight:700; color:#7b341e; margin: 16px 0 12px; text-transform:uppercase; letter-spacing:0.5px;">4.2 การให้คะแนน</div>
+      <div style="overflow-x:auto;">
+        <table class="competency-table">
+          <thead>
+            <tr>
+              <th>มิติการประเมิน</th>
+              <th style="text-align:center">คะแนนเต็ม</th>
+              <th style="text-align:center; width:13%">คะแนนที่ได้</th>
+              <th>Evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="competency-name">Project Quality</span></td>
+              <td style="text-align:center; font-weight:700; color:#c05621">10</td>
+              <td style="text-align:center">
+                <input type="number" class="score-input" id="ct1" placeholder="0-10" min="0" max="10" onchange="calcContrib()">
+              </td>
+              <td><input type="text" id="ct1_ev" placeholder="ระบุหลักฐาน..."></td>
+            </tr>
+            <tr>
+              <td><span class="competency-name">Impact Level</span></td>
+              <td style="text-align:center; font-weight:700; color:#c05621">10</td>
+              <td style="text-align:center">
+                <input type="number" class="score-input" id="ct2" placeholder="0-10" min="0" max="10" onchange="calcContrib()">
+              </td>
+              <td><input type="text" id="ct2_ev" placeholder="ระบุหลักฐาน..."></td>
+            </tr>
+            <tr>
+              <td><span class="competency-name">Role Contribution</span></td>
+              <td style="text-align:center; font-weight:700; color:#c05621">10</td>
+              <td style="text-align:center">
+                <input type="number" class="score-input" id="ct3" placeholder="0-10" min="0" max="10" onchange="calcContrib()">
+              </td>
+              <td><input type="text" id="ct3_ev" placeholder="ระบุหลักฐาน..."></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="total-box" style="background:#fff8f5; border-color:#fbd38d;">
+        <span class="total-label" style="color:#7b341e">รวม Contribution Score</span>
+        <span class="total-value" id="contrib_total" style="color:#c05621">0 / 30</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 5 -->
+  <div class="section-card section-s5">
+    <div class="section-header" onclick="toggleSection('s5')">
+      <div class="section-num">5</div>
+      <div class="section-title">สรุปคะแนนรวม</div>
+      <div class="section-toggle open" id="toggle-s5">▼</div>
+    </div>
+    <div class="section-body" id="body-s5">
+      <div class="score-summary">
+        <div class="score-summary-title">คะแนนแต่ละด้าน</div>
+        <div class="score-bars">
+          <div class="score-bar-item">
+            <div class="score-bar-label">
+              <span>Competency</span>
+              <span id="sb_comp">0 / 40</span>
+            </div>
+            <div class="score-bar-track">
+              <div class="score-bar-fill bar-competency" id="bar_comp" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="score-bar-item">
+            <div class="score-bar-label">
+              <span>Performance</span>
+              <span id="sb_perf">0 / 30</span>
+            </div>
+            <div class="score-bar-track">
+              <div class="score-bar-fill bar-performance" id="bar_perf" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="score-bar-item">
+            <div class="score-bar-label">
+              <span>Contribution</span>
+              <span id="sb_contrib">0 / 30</span>
+            </div>
+            <div class="score-bar-track">
+              <div class="score-bar-fill bar-contribution" id="bar_cont" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="total-score-display">
+          <div>
+            <div class="total-score-label">Total Score</div>
+            <div style="display:flex; align-items:baseline; gap:4px;">
+              <span class="total-score-number" id="final_total">0</span>
+              <span class="total-score-max">/ 100</span>
+            </div>
+          </div>
+          <div class="result-badge" id="result_badge">–</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 6 -->
+  <div class="section-card section-s6">
+    <div class="section-header" onclick="toggleSection('s6')">
+      <div class="section-num">6</div>
+      <div class="section-title">Recommendation</div>
+      <div class="section-toggle open" id="toggle-s6">▼</div>
+    </div>
+    <div class="section-body" id="body-s6">
+      <table class="recommendation-table">
+        <thead>
+          <tr><th>Score</th><th>ระดับ</th></tr>
+        </thead>
+        <tbody>
+          <tr id="rec1"><td>&lt; 60</td><td><span class="rec-badge rec-not">Not Qualified</span></td></tr>
+          <tr id="rec2"><td>60 – 69</td><td><span class="rec-badge rec-borderline">Borderline</span></td></tr>
+          <tr id="rec3"><td>70 – 79</td><td><span class="rec-badge rec-qualified">Qualified</span></td></tr>
+          <tr id="rec4"><td>80 – 89</td><td><span class="rec-badge rec-strong">Strong</span></td></tr>
+          <tr id="rec5"><td>≥ 90</td><td><span class="rec-badge rec-top">Top Talent</span></td></tr>
+        </tbody>
+      </table>
+      <div class="form-group">
+        <label for="eval_result">ผลการประเมิน</label>
+        <input type="text" id="eval_result" placeholder="ระบุผลการประเมิน..." readonly style="background:#f0f4f8; cursor:default;">
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 7 -->
+  <div class="section-card section-s7">
+    <div class="section-header" onclick="toggleSection('s7')">
+      <div class="section-num">7</div>
+      <div class="section-title">ความเห็นกรรมการ</div>
+      <div class="section-toggle open" id="toggle-s7">▼</div>
+    </div>
+    <div class="section-body" id="body-s7">
+      <div class="form-group" style="margin-bottom:16px">
+        <label for="strengths">✔ จุดแข็ง (Strengths)</label>
+        <textarea id="strengths" placeholder="ระบุจุดแข็งของผู้ถูกประเมิน..."></textarea>
+      </div>
+      <div class="form-group" style="margin-bottom:16px">
+        <label for="dev_areas">⚠ จุดที่ต้องพัฒนา (Development Areas)</label>
+        <textarea id="dev_areas" placeholder="ระบุด้านที่ควรพัฒนา..."></textarea>
+      </div>
+      <div class="form-group">
+        <label for="behavior_note">💬 ข้อสังเกตเชิงพฤติกรรม / ความเหมาะสมกับ Tier</label>
+        <textarea id="behavior_note" placeholder="บันทึกข้อสังเกตพฤติกรรมและความเหมาะสมกับ Tier ที่เสนอ..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 8 -->
+  <div class="section-card section-s8">
+    <div class="section-header" onclick="toggleSection('s8')">
+      <div class="section-num">8</div>
+      <div class="section-title">Decision (Final)</div>
+      <div class="section-toggle open" id="toggle-s8">▼</div>
+    </div>
+    <div class="section-body" id="body-s8">
+      <div class="decision-group" id="decision-group">
+        <label class="decision-item" id="dec_approve_wrapper">
+          <input type="radio" name="decision" value="approve" onchange="updateDecision(this)">
+          <span class="decision-text" style="color:#276749">✅ อนุมัติ</span>
+        </label>
+        <label class="decision-item" id="dec_reject_wrapper">
+          <input type="radio" name="decision" value="reject" onchange="updateDecision(this)">
+          <span class="decision-text" style="color:#9b2c2c">❌ ไม่อนุมัติ</span>
+        </label>
+        <label class="decision-item" id="dec_defer_wrapper">
+          <input type="radio" name="decision" value="defer" onchange="updateDecision(this)">
+          <span class="decision-text" style="color:#744210">⏳ เลื่อนพิจารณา</span>
+        </label>
+      </div>
+      <div class="form-group">
+        <label for="decision_reason">เหตุผล</label>
+        <textarea id="decision_reason" placeholder="ระบุเหตุผลประกอบการตัดสินใจ..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 9 -->
+  <div class="section-card section-s9">
+    <div class="section-header" onclick="toggleSection('s9')">
+      <div class="section-num">9</div>
+      <div class="section-title">Committee &amp; Governance</div>
+      <div class="section-toggle open" id="toggle-s9">▼</div>
+    </div>
+    <div class="section-body" id="body-s9">
+      <table class="committee-table" id="committee_table">
+        <thead>
+          <tr>
+            <th style="width:50%">รายชื่อกรรมการ</th>
+            <th style="width:25%">ลายเซ็น</th>
+            <th style="width:20%">วันที่</th>
+            <th style="width:5%"></th>
+          </tr>
+        </thead>
+        <tbody id="committee_tbody">
+          <tr>
+            <td><input type="text" placeholder="ชื่อ–นามสกุลกรรมการ"></td>
+            <td><input type="text" placeholder="ลายเซ็น"></td>
+            <td><input type="date"></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><input type="text" placeholder="ชื่อ–นามสกุลกรรมการ"></td>
+            <td><input type="text" placeholder="ลายเซ็น"></td>
+            <td><input type="date"></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><input type="text" placeholder="ชื่อ–นามสกุลกรรมการ"></td>
+            <td><input type="text" placeholder="ลายเซ็น"></td>
+            <td><input type="date"></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+      <button class="add-committee-btn" onclick="addCommitteeRow()">+ เพิ่มกรรมการ</button>
+    </div>
+  </div>
+
+  <div class="action-bar">
+    <button class="btn btn-outline" onclick="clearForm()">🗑 ล้างข้อมูล</button>
+    <button class="btn btn-outline" onclick="saveForm()">💾 บันทึก JSON</button>
+    <button class="btn btn-primary" onclick="window.print()">🖨 พิมพ์ฟอร์ม</button>
+  </div>
+</div>
+
+<script>
+const competencies = [
+  { id: 'c1', weight: 15 },
+  { id: 'c2', weight: 10 },
+  { id: 'c3', weight: 5 },
+  { id: 'c4', weight: 5 },
+  { id: 'c5', weight: 5 }
+];
+
+let compTotal = 0, perfScore = 0, contribTotal = 0;
+
+function toggleSection(id) {
+  const body = document.getElementById('body-' + id);
+  const toggle = document.getElementById('toggle-' + id);
+  const isOpen = toggle.classList.contains('open');
+  if (isOpen) {
+    body.style.display = 'none';
+    toggle.classList.remove('open');
+  } else {
+    body.style.display = 'block';
+    toggle.classList.add('open');
+  }
+}
+
+function calcComp() {
+  let total = 0;
+  competencies.forEach(c => {
+    const level = parseFloat(document.getElementById(c.id + '_level').value) || 0;
+    const score = level >= 1 && level <= 5 ? (level / 5) * c.weight : 0;
+    const rounded = Math.round(score * 10) / 10;
+    document.getElementById(c.id + '_score').textContent = rounded > 0 ? rounded.toFixed(1) : '–';
+    total += rounded;
+  });
+  compTotal = Math.round(total * 10) / 10;
+  document.getElementById('comp_total').textContent = compTotal.toFixed(1) + ' / 40';
+  updateSummary();
+}
+
+function calcPerf() {
+  const pa = parseFloat(document.getElementById('pa_score').value) || 0;
+  const rows = ['pt1','pt2','pt3','pt4'];
+  rows.forEach(r => document.getElementById(r).classList.remove('active-tier'));
+  if (pa < 70) { perfScore = 0; document.getElementById('pt1').classList.add('active-tier'); }
+  else if (pa < 80) { perfScore = 15; document.getElementById('pt2').classList.add('active-tier'); }
+  else if (pa < 85) { perfScore = 22; document.getElementById('pt3').classList.add('active-tier'); }
+  else { perfScore = 30; document.getElementById('pt4').classList.add('active-tier'); }
+  document.getElementById('perf_score').textContent = pa > 0 ? perfScore + ' / 30' : '–';
+  updateSummary();
+}
+
+function calcContrib() {
+  const ct1 = parseFloat(document.getElementById('ct1').value) || 0;
+  const ct2 = parseFloat(document.getElementById('ct2').value) || 0;
+  const ct3 = parseFloat(document.getElementById('ct3').value) || 0;
+  contribTotal = Math.min(ct1, 10) + Math.min(ct2, 10) + Math.min(ct3, 10);
+  document.getElementById('contrib_total').textContent = contribTotal + ' / 30';
+  updateSummary();
+}
+
+function updateSummary() {
+  const total = compTotal + perfScore + contribTotal;
+  document.getElementById('sb_comp').textContent = compTotal.toFixed(1) + ' / 40';
+  document.getElementById('sb_perf').textContent = perfScore + ' / 30';
+  document.getElementById('sb_contrib').textContent = contribTotal + ' / 30';
+  document.getElementById('bar_comp').style.width = (compTotal / 40 * 100) + '%';
+  document.getElementById('bar_perf').style.width = (perfScore / 30 * 100) + '%';
+  document.getElementById('bar_cont').style.width = (contribTotal / 30 * 100) + '%';
+  document.getElementById('final_total').textContent = total.toFixed(1);
+
+  const recs = ['rec1','rec2','rec3','rec4','rec5'];
+  recs.forEach(r => {
+    const row = document.getElementById(r);
+    row.style.background = '';
+    row.style.fontWeight = '';
+  });
+
+  let label = '–', recId = '';
+  if (total >= 90) { label = 'Top Talent'; recId = 'rec5'; }
+  else if (total >= 80) { label = 'Strong'; recId = 'rec4'; }
+  else if (total >= 70) { label = 'Qualified'; recId = 'rec3'; }
+  else if (total >= 60) { label = 'Borderline'; recId = 'rec2'; }
+  else if (total > 0) { label = 'Not Qualified'; recId = 'rec1'; }
+
+  document.getElementById('result_badge').textContent = label;
+  document.getElementById('eval_result').value = label !== '–' ? label + ' (' + total.toFixed(1) + ' คะแนน)' : '';
+
+  if (recId) {
+    document.getElementById(recId).style.background = '#ebf8ff';
+    document.getElementById(recId).style.fontWeight = '700';
+  }
+}
+
+function updateDecision(el) {
+  const wrappers = {
+    approve: 'dec_approve_wrapper',
+    reject: 'dec_reject_wrapper',
+    defer: 'dec_defer_wrapper'
+  };
+  Object.entries(wrappers).forEach(([k, id]) => {
+    const wrapper = document.getElementById(id);
+    wrapper.classList.remove('selected-approve', 'selected-reject', 'selected-defer');
+  });
+  if (el.value === 'approve') document.getElementById('dec_approve_wrapper').classList.add('selected-approve');
+  else if (el.value === 'reject') document.getElementById('dec_reject_wrapper').classList.add('selected-reject');
+  else if (el.value === 'defer') document.getElementById('dec_defer_wrapper').classList.add('selected-defer');
+}
+
+function addCommitteeRow() {
+  const tbody = document.getElementById('committee_tbody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><input type="text" placeholder="ชื่อ–นามสกุลกรรมการ"></td><td><input type="text" placeholder="ลายเซ็น"></td><td><input type="date"></td><td><button onclick="this.closest('tr').remove()" style="background:none;border:none;cursor:pointer;color:#e53e3e;font-size:16px;">✕</button></td>`;
+  tbody.appendChild(tr);
+}
+
+function clearForm() {
+  if (!confirm('ต้องการล้างข้อมูลทั้งหมดหรือไม่?')) return;
+  document.querySelectorAll('input[type="text"], input[type="number"], textarea').forEach(el => el.value = '');
+  document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => el.checked = false);
+  document.querySelectorAll('input[type="date"]').forEach(el => el.value = '');
+  competencies.forEach(c => { document.getElementById(c.id + '_score').textContent = '–'; });
+  document.getElementById('perf_score').textContent = '–';
+  compTotal = 0; perfScore = 0; contribTotal = 0;
+  document.getElementById('comp_total').textContent = '0 / 40';
+  document.getElementById('contrib_total').textContent = '0 / 30';
+  document.getElementById('result_badge').textContent = '–';
+  updateSummary();
+}
+
+function saveForm() {
+  const data = {
+    evaluatee: {
+      name: document.getElementById('full_name').value,
+      position: document.getElementById('position').value,
+      department: document.getElementById('department').value,
+      years: document.getElementById('years').value,
+      tier: document.querySelector('input[name="tier"]:checked')?.value || ''
+    },
+    competency: {
+      scores: competencies.map(c => ({
+        level: document.getElementById(c.id + '_level').value,
+        evidence: document.getElementById(c.id + '_evidence').value
+      })),
+      total: compTotal
+    },
+    performance: {
+      pa_score: document.getElementById('pa_score').value,
+      performance_score: perfScore,
+      evidence: {
+        pa_form: document.getElementById('ev_pa').checked,
+        calibration: document.getElementById('ev_calib').checked,
+        other: document.getElementById('ev_other_text').value
+      }
+    },
+    contribution: {
+      project_name: document.getElementById('project_name').value,
+      type: document.querySelector('input[name="proj_type"]:checked')?.value || '',
+      scores: {
+        quality: document.getElementById('ct1').value,
+        impact: document.getElementById('ct2').value,
+        role: document.getElementById('ct3').value
+      },
+      total: contribTotal
+    },
+    summary: {
+      competency: compTotal,
+      performance: perfScore,
+      contribution: contribTotal,
+      total: compTotal + perfScore + contribTotal,
+      result: document.getElementById('eval_result').value
+    },
+    committee_comments: {
+      strengths: document.getElementById('strengths').value,
+      development: document.getElementById('dev_areas').value,
+      behavioral_note: document.getElementById('behavior_note').value
+    },
+    decision: {
+      decision: document.querySelector('input[name="decision"]:checked')?.value || '',
+      reason: document.getElementById('decision_reason').value
+    }
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'evaluation_' + (data.evaluatee.name.replace(/ /g,'_') || 'form') + '.json';
+  a.click();
+}
+</script>
+</body>
+</html>
